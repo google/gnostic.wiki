@@ -1,2 +1,3 @@
 Welcome to the openapi-compiler wiki!
-testing..
+
+Here are some notes on our plans to build an [[Extension Compiler|Extension--Compiler]].
