@@ -11,7 +11,7 @@ Glossary:
 - extension compiler plugin: a binary that is invoked by openapic and given an extension name and text data (perhaps in YAML) and returns a compiled Protocol Buffer representation of the extension.
 - extension compiler plugin generator: a tool that reads schemas that describe extensions and generates .proto files for the Protocol Buffer representations and source code for an extension compiler plugin.
 
-# How to generate a **extension compiler plugin** using **extension compiler plugin generator**
+# How to generate a _extension compiler plugin_ using _extension compiler plugin generator_
 1. Define a json schema for the extension.
 2. Invoke `extension compiler plugin generator` with the json schema and the extension names that the generated `extension compiler plugin` will handle. This step will generate `extension compiler plugin` which includes
 - The proto representation of the json schema
