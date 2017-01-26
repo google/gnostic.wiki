@@ -13,6 +13,7 @@ Glossary:
 
 # User flow
 There are three parts when dealing with Extension Compiler Plugins.
+
 1. Creating a plugin implementation that can take yaml blob and convert it into a proto (generated from a json schema for the vendor extension).
 2. Invoking openapi
 ## Steps for creating Extension Plugin Implementation
