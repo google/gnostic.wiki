@@ -5,6 +5,6 @@ The OpenAPI Compiler (`openapic`) is a tool for reading and processing API model
 `openapic` currently supports OpenAPI 2.0 with compiler and protocol buffer code that is automatically generated from the [OpenAPI 2.0 schema](https://github.com/googleapis/openapi-compiler/blob/master/schemas/openapi-2.0.json). Applications and plugins can be built from code generated from [OpenAPIv2.proto](https://github.com/googleapis/openapi-compiler/blob/master/OpenAPIv2/OpenAPIv2.proto). 
 Go code for a sample application can be found in [apps/report/main.go](https://github.com/googleapis/openapi-compiler/blob/master/apps/report/main.go).
 
-`openapic` uses a [[Plugin Architecture|Plugin--Architecture]] to support creation of OpenAPI tools in any language that is supported by `protoc`, the Protocol Buffer compiler.
+`openapic` uses a [[Plugin Architecture|Plugin--Architecture]] to support creation of OpenAPI tools in any language that is supported by `protoc`, the Protocol Buffer compiler. Sample plugins are in the [plugins](https://github.com/googleapis/openapi-compiler/tree/master/plugins) directory.
 
 Here are some notes on our plans to generate [[Extension Compilers|Extension--Compilers]] for parsing OpenAPI vendor extensions.
