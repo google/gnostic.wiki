@@ -7,4 +7,6 @@ Go code for a sample application can be found in [apps/report/main.go](https://g
 
 `openapic` uses a [[Plugin Architecture|Plugin--Architecture]] to support creation of OpenAPI tools in any language that is supported by `protoc`, the Protocol Buffer compiler. Sample plugins are in the [plugins](https://github.com/googleapis/openapi-compiler/tree/master/plugins) directory.
 
+## Future Plans
+
 Here are some notes on our plans to generate [[Extension Compilers|Extension--Compilers]] for parsing OpenAPI vendor extensions.
