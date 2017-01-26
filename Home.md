@@ -9,4 +9,6 @@ Go code for a sample application can be found in [apps/report/main.go](https://g
 
 ## Future Plans
 
-Here are some notes on our plans to generate [[Extension Compilers|Extension--Compilers]] for parsing OpenAPI vendor extensions.
+- As the OpenAPI 3.0 schema develops, `openapic` will be extended to support both versions of OpenAPI.
+
+- Here are some notes on our plans to generate [[Extension Compilers|Extension--Compilers]] for parsing OpenAPI vendor extensions.
