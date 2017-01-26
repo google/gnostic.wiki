@@ -1,4 +1,4 @@
-We're currently building an extension compiler generator that will take schemas for vendor extensions and generate extension compiler plugins that convert extensions found by openapic into compiled protocol buffers.
+We're currently building an extension compiler plugin generator that will take schemas for vendor extensions and generate extension compiler plugins that convert extensions found by openapic into compiled protocol buffers.
 
 Some goals:
 
@@ -9,4 +9,4 @@ Some goals:
 Glossary:
 - extension: a custom field in an OpenAPI model
 - extension compiler plugin: a binary that is invoked by openapic and given an extension name and text data (perhaps in YAML) and returns a compiled Protocol Buffer representation of the extension.
-- extension compiler generator: a tool that reads schemas that describe extensions and generates .proto files for the Protocol Buffer representations and source code for an extension compiler plugin.
+- extension compiler plugin generator: a tool that reads schemas that describe extensions and generates .proto files for the Protocol Buffer representations and source code for an extension compiler plugin.
