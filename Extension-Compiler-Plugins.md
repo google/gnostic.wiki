@@ -11,12 +11,16 @@ Glossary:
 - extension compiler plugin: a binary that is invoked by openapic and given an extension name and text data (perhaps in YAML) and returns a compiled Protocol Buffer representation of the extension.
 - extension compiler plugin generator: a tool that reads schemas that describe extensions and generates .proto files for the Protocol Buffer representations and source code for an extension compiler plugin.
 
-# How to generate a _extension compiler plugin_ using _extension compiler plugin generator_
-1. Define a json schema for the extension.
-2. Invoke `extension compiler plugin generator` with the json schema and the extension names that the generated `extension compiler plugin` will handle. This step will generate `extension compiler plugin` which includes
-- The proto representation of the json schema
-- Transformation code that will take an extension name and text data (as YAML) and returns a compiled Protocol Buffer representation of the extension. The created Protocol buffer is of type [`google.protobuf.any`](https://github.com/google/protobuf/blob/master/src/google/protobuf/any.proto#L112). In the generated `google.protobuf.any` type's 'type_url` field will reference to the protocol bufffer message that is generated from the given json schema for the vendor extension
+# How to generate a extension compiler plugin using extension compiler plugin generator
 
+[TODO]: Fix the links once the code is merged in the main branch of openapi-compiler.
+
+1. Define a json schema for the extension.
+Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json) and [x-ibm-extensions](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-ibm-extensions.json)
+2. Invoke `extension compiler plugin generator` with a list of json schemas and the extension names that the generated `extension compiler plugin` will handle. This step will generate `extension compiler plugin` which includes
+- The proto representation of the json schema
+- Transformation code that will take an extension name and text data (as YAML) and returns a compiled Protocol Buffer representation of the extension. The created Protocol buffer is of type [`google.protobuf.any`](https://github.com/google/protobuf/blob/master/src/google/protobuf/any.proto#L112). The generated `google.protobuf.any` type's 'type_url` field will reference to the protocol buffer message that which is created from the given json schemas for the vendor extensions.
+3. Install the generated 
 2. Invoking `openapic` with a list of plugins. To generate `openapic` will invoke these extension plugins for every vendor extension it encounters when parses in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic` and `openapic` will stop invoking other plugins as soon as any one handles the specific vendor extension.
 3. Using the generated OpenAPI model that has . To generate `openapic` will invoke these extension plugins for every vendor extension it encounters when parses in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic` and `openapic` will stop invoking other plugins as soon as any one handles the specific vendor extension.
 
