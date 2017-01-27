@@ -5,3 +5,8 @@
 Plugins are invoked by passing an option to `openapic` of the form `--<plugin>_out=<path>` where `path` is a directory where the plugin's output should be written. Plugin binaries are expected to be named `openapi_<plugin>` and in the current search path. For example `--go_service_out=.` will invoke the `openapi_go_service` plugin and write its output in the current working directory.
 
 For details of the plugin interface and examples, see the [plugins](https://github.com/googleapis/openapi-compiler/tree/master/plugins) directory.
+
+
+## To Do: Plugin Parameters
+
+We would like to be able to pass parameters to plugins, and to do that, will build support similar to what is provided by protoc: https://github.com/golang/protobuf#parameters
