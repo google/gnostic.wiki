@@ -36,13 +36,13 @@ Example to generate `extension compiler plugin` for the sample [x-google-extensi
 
 
 3. Install the generated `extension compiler plugin`. But first run `protoc` on the generated proto files.
-`
-    pushd <Directory where the proto files are generated>
+
+    `pushd <Directory where the proto files are generated>
     protoc --go_out=Mgoogle/protobuf/any.proto=github.com/golang/protobuf/ptypes/any:. *.proto
     go install
     pushd <Directory where the transformation code is generated>
-    go install
-`
+    go install`
+
 
 4. Invoking `openapic` with a list of `extension compiler plugin` (plugins should be installed on your machine). `openapic` will invoke these plugin for every vendor extension it encounters when parsing in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic`, and the invoking will stop as soon as any `extension compiler plugin` handles the vendor extension.
 
