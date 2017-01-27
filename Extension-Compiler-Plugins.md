@@ -25,6 +25,7 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
 
 Example to generate `extension compiler plugin` for the sample [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json):
 
+
     GOOGLE_EXTENSION_SCHEMA="sample/x-google-extensions.json"
     GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/sample_x_google_extension_plugin"
     GOOGLE_EXTENSION_PROTO_NAMESPACE="GoogleExtensions"
