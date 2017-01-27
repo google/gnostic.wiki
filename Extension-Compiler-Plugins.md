@@ -15,7 +15,9 @@ Glossary:
 
 [TODO]: Fix the links once the code is merged in the main branch of openapi-compiler.
 
-**NOTE**: Samples and below steps are based on the forked branch https://github.com/guptasu/openapi-compiler/tree/forkProtoExtensions
+**NOTE Please read this first**: Samples and below steps are based on the forked branch https://github.com/guptasu/openapi-compiler/tree/forkProtoExtensions. To browse the code reference [sample extension plugin installation script](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/INSTALL_SAMPLE.sh), [input OpenAPI spec with vendor extension lines 10~16](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/test/shared_parameters.json#L10) and [Generated OpenAPI Model lines 131-176](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/test/shared_parameters.text.text#L131)
+
+Refer
 
 1. Define a json schema for the extension.
 Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json) and [x-ibm-extensions](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-ibm-extensions.json)
