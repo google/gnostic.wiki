@@ -22,12 +22,12 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
 
   * The protobuf message representation of the json schema
   * Transformation code that will take an extension name and text data (as YAML) and returns a compiled Protocol Buffer representation of the extension. The created Protocol buffer is of type [`google.protobuf.any`](https://github.com/google/protobuf/blob/master/src/google/protobuf/any.proto#L112). The generated `google.protobuf.any` type's 'type_url` field will reference to the protocol buffer message that which is created from the given json schemas for the vendor extensions.
+
 Example to generate `extension compiler plugin` for the sample [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json):
 
-`    GOOGLE_EXTENSION_SCHEMA="sample/x-google-extensions.json"`
-    `GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/sample_x_google_extension_plugin"`
-    `GOOGLE_EXTENSION_PROTO_NAMESPACE="GoogleExtensions"`
-
+    `GOOGLE_EXTENSION_SCHEMA="sample/x-google-extensions.json"
+     GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/sample_x_google_extension_plugin"
+    GOOGLE_EXTENSION_PROTO_NAMESPACE="GoogleExtensions"`
     `openapivendorextc $GOOGLE_EXTENSION_SCHEMA --out_dir_relative_to_gopath_src=$GOOGLE_EXTENSION_OUT_DIR \`
     `--proto_option_suffix=$GOOGLE_EXTENSION_PROTO_NAMESPACE \`
     `--extension_name_to_message=x-book:Book \`
