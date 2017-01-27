@@ -17,6 +17,7 @@ Glossary:
 
 **NOTE**: Samples and below steps are based on the forked branch https://github.com/guptasu/openapi-compiler/tree/forkProtoExtensions
 
+## Creating Extension Compiler Plugin (will usually by done by team/companies that own the vendor extension)
 1. Define a json schema for the extension.
 Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json) and [x-ibm-extensions](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-ibm-extensions.json)
 
@@ -46,7 +47,7 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
     `pushd <Directory where the transformation code is generated>`
     `go install`
     ```
-
+## Configuring openapic with these extension plugins
 4. Invoking `openapic` with a list of `extension compiler plugin` (plugins should be installed on your machine). `openapic` will invoke these plugin for every vendor extension it encounters when parsing in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic`, and the invoking will stop as soon as any `extension compiler plugin` handles the vendor extension.
 
   Example to invoke `openapic` for `sample_x_google_extension_plugin` plugin:
