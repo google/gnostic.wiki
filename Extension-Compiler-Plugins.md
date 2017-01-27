@@ -22,14 +22,15 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
   * The protobuf message representation of the json schema
   * Transformation code that will take an extension name and text data (as YAML) and returns a compiled Protocol Buffer representation of the extension. The created Protocol buffer is of type [`google.protobuf.any`](https://github.com/google/protobuf/blob/master/src/google/protobuf/any.proto#L112). The generated `google.protobuf.any` type's 'type_url` field will reference to the protocol buffer message that which is created from the given json schemas for the vendor extensions.
 
-3. 1. Install the generated `extension compiler plugin`. But first run `protoc` on the generated proto files.
+3. Install the generated `extension compiler plugin`. But first run `protoc` on the generated proto files.
 
-* `pushd <Directory where the proto files are generated>`
-* `protoc --go_out=Mgoogle/protobuf/any.proto=github.com/golang/protobuf/ptypes/any:. *.proto`
-* `pushd <Directory where the transformation code is generated>`
-* `go install`
+  * `pushd <Directory where the proto files are generated>`
+  * `protoc --go_out=Mgoogle/protobuf/any.proto=github.com/golang/protobuf/ptypes/any:. *.proto`
+  * `pushd <Directory where the transformation code is generated>`
+  * `go install`
 
-2. Invoking `openapic` with a list of plugins. To generate `openapic` will invoke these extension plugins for every vendor extension it encounters when parses in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic` and `openapic` will stop invoking other plugins as soon as any one handles the specific vendor extension.
+4. Invoking `openapic` with a list of `extension compiler plugin` (`extension compiler plugin` should be installed on your machine). `openapic` will invoke these `extension compiler plugin` for every vendor extension it encounters when parsing in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic`, and `openapic` will stop invoking other plugins as soon as any one handles the specific vendor extension.
+
 3. Using the generated OpenAPI model that has . To generate `openapic` will invoke these extension plugins for every vendor extension it encounters when parses in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic` and `openapic` will stop invoking other plugins as soon as any one handles the specific vendor extension.
 
 ## Steps for creating Extension Plugin Implementation
