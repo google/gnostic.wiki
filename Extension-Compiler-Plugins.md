@@ -47,7 +47,8 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
 
 4. Invoking `openapic` with a list of `extension compiler plugin` (plugins should be installed on your machine). `openapic` will invoke these plugin for every vendor extension it encounters when parsing in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic`, and the invoking will stop as soon as any `extension compiler plugin` handles the vendor extension.
 
-3. Using the generated OpenAPI model that has . To generate `openapic` will invoke these extension plugins for every vendor extension it encounters when parses in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic` and `openapic` will stop invoking other plugins as soon as any one handles the specific vendor extension.
-
-## Steps for creating Extension Plugin Implementation
-- Create json schema for vendor extensions (similar to writing definitions section in OpenAPI spec)
+  Example to invoke `openapic` for `sample_x_google_extension_plugin` plugin:
+  ```
+  openapic --text_out=openapi_out.text --custom_any_proto_gen=sample_x_google_extension_plugin $GOPATH/src/github.com/googleapis/openapi-compiler/test/shared_parameters.json
+  ```
+3. TODO : Document and write samples on how to use consume the OpenAPI model that has these google.protobuf.Any types for the vendor extension.
