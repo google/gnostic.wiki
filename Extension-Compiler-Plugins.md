@@ -28,6 +28,7 @@ Example to generate `extension compiler plugin` for the sample [x-google-extensi
     GOOGLE_EXTENSION_SCHEMA="sample/x-google-extensions.json"
      GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/sample_x_google_extension_plugin"
     GOOGLE_EXTENSION_PROTO_NAMESPACE="GoogleExtensions"
+
     openapivendorextc $GOOGLE_EXTENSION_SCHEMA --out_dir_relative_to_gopath_src=$GOOGLE_EXTENSION_OUT_DIR \
     --proto_option_suffix=$GOOGLE_EXTENSION_PROTO_NAMESPACE \
     --extension_name_to_message=x-book:Book \
