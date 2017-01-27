@@ -24,7 +24,7 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
   * Transformation code that will take an extension name and text data (as YAML) and returns a compiled Protocol Buffer representation of the extension. The created Protocol buffer is of type [`google.protobuf.any`](https://github.com/google/protobuf/blob/master/src/google/protobuf/any.proto#L112). The generated `google.protobuf.any` type's 'type_url` field will reference to the protocol buffer message that which is created from the given json schemas for the vendor extensions.
 
 Example to generate `extension compiler plugin` for the sample [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json):
-`
+
     GOOGLE_EXTENSION_SCHEMA="sample/x-google-extensions.json"
     GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/sample_x_google_extension_plugin"
     GOOGLE_EXTENSION_PROTO_NAMESPACE="GoogleExtensions"
@@ -33,7 +33,7 @@ Example to generate `extension compiler plugin` for the sample [x-google-extensi
     --proto_option_suffix=$GOOGLE_EXTENSION_PROTO_NAMESPACE \
     --extension_name_to_message=x-book:Book \
     --extension_name_to_message=x-shelve:Shelve \
-`
+
 
 3. Install the generated `extension compiler plugin`. But first run `protoc` on the generated proto files.
 
@@ -42,6 +42,7 @@ Example to generate `extension compiler plugin` for the sample [x-google-extensi
     go install
     pushd <Directory where the transformation code is generated>
     go install
+
 
 4. Invoking `openapic` with a list of `extension compiler plugin` (plugins should be installed on your machine). `openapic` will invoke these plugin for every vendor extension it encounters when parsing in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic`, and the invoking will stop as soon as any `extension compiler plugin` handles the vendor extension.
 
