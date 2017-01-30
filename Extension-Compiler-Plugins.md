@@ -33,8 +33,9 @@ Example : [x-google.json](https://github.com/guptasu/openapi-compiler/blob/forkP
 
     openapivendorextc $GOOGLE_EXTENSION_SCHEMA --out_dir_relative_to_gopath_src=$EXTENSION_OUT_DIR
     # The generated files will be dropped inside $EXTENSION_OUT_DIR/openapi_extensions_google. The
-    # directory name openapi_extensions_google always starts with 'openapi_extensions_' and the 
-    # 'google' term is derived from schema name by extracting everything between 'x-' and first 'dot'
+    # directory name 'openapi_extensions_google' always starts with 'openapi_extensions_' and the 
+    # 'google' term is derived from schema file name 'x-google.json' by extracting string between 'x-'
+    # and first 'dot'.
     ```
 
 3. Install the generated `extension compiler plugin`. But first run `protoc` on the generated proto files.
@@ -51,6 +52,8 @@ Example : [x-google.json](https://github.com/guptasu/openapi-compiler/blob/forkP
   Example to invoke `openapic` for `openapi_extensions_google` plugin:
   ```
   openapic --text_out=openapi_out.text --extension=google $GOPATH/src/github.com/googleapis/openapi-compiler/test/shared_parameters.json
+  # Since `--extension=google` is passed, openapic will invoke extension binary with
+  # the name 'openapi_extensions_google'
   ```
 3. TODO : Document and write samples on how to use consume the OpenAPI model that has these google.protobuf.Any types for the vendor extension.
 
