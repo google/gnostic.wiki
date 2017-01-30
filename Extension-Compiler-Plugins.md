@@ -30,6 +30,7 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
     ```
     GOOGLE_EXTENSION_SCHEMA="sample/x-google-extensions.json"
     GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/openapi_extensions_google"
+    # NOTE the output directory name has to start with "openapi_extensions_"
 
     openapivendorextc $GOOGLE_EXTENSION_SCHEMA --out_dir_relative_to_gopath_src=$GOOGLE_EXTENSION_OUT_DIR
     ```
