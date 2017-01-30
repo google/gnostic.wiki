@@ -20,7 +20,7 @@ Glossary:
 1. Define a json schema for the extension.
 Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json) and [x-ibm-extensions](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-ibm-extensions.json)
 
-2. Invoke `extension compiler plugin generator` with a list of json schemas and the extension names that the generated `extension compiler plugin` will handle. This step will generate `extension compiler plugin` which includes
+2. Invoke `extension compiler plugin generator` with a file containing list of json schemas corresponding to the  extension names that the  generated `extension compiler plugin` will handle. This step will generate `extension compiler plugin` which includes
 
   * The protobuf message representation of the json schema
   * Transformation code that will take an extension name and text data (as YAML) and returns a compiled Protocol Buffer representation of the extension. The created Protocol buffer is of type [`google.protobuf.any`](https://github.com/google/protobuf/blob/master/src/google/protobuf/any.proto#L112). The generated `google.protobuf.any` type's 'type_url` field will reference to the protocol buffer message that which is created from the given json schemas for the vendor extensions.
@@ -29,13 +29,9 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
 
     ```
     GOOGLE_EXTENSION_SCHEMA="sample/x-google-extensions.json"
-    GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/sample_x_google_extension_plugin"
-    GOOGLE_EXTENSION_PROTO_NAMESPACE="GoogleExtensions"
+    GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/openapi_extensions_google"
 
-    openapivendorextc $GOOGLE_EXTENSION_SCHEMA --out_dir_relative_to_gopath_src=$GOOGLE_EXTENSION_OUT_DIR \
-    --proto_option_suffix=$GOOGLE_EXTENSION_PROTO_NAMESPACE \
-    --extension_name_to_message=x-book:Book \
-    --extension_name_to_message=x-shelve:Shelve \
+    openapivendorextc $GOOGLE_EXTENSION_SCHEMA --out_dir_relative_to_gopath_src=$GOOGLE_EXTENSION_OUT_DIR
     ```
 
 3. Install the generated `extension compiler plugin`. But first run `protoc` on the generated proto files.
@@ -49,9 +45,9 @@ Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/
 
 4. Invoking `openapic` with a list of `extension compiler plugin` (plugins should be installed on your machine). `openapic` will invoke these plugin for every vendor extension it encounters when parsing in a given OpenAPI spec. The plugins are invoked in the order they are are passed into `openapic`, and the invoking will stop as soon as any `extension compiler plugin` handles the vendor extension.
 
-  Example to invoke `openapic` for `sample_x_google_extension_plugin` plugin:
+  Example to invoke `openapic` for `openapi_extensions_google` plugin:
   ```
-  openapic --text_out=openapi_out.text --custom_any_proto_gen=sample_x_google_extension_plugin $GOPATH/src/github.com/googleapis/openapi-compiler/test/shared_parameters.json
+  openapic --text_out=openapi_out.text --extension=google $GOPATH/src/github.com/googleapis/openapi-compiler/test/shared_parameters.json
   ```
 3. TODO : Document and write samples on how to use consume the OpenAPI model that has these google.protobuf.Any types for the vendor extension.
 
