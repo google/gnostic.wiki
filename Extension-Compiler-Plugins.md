@@ -28,11 +28,13 @@ Example : [x-google.json](https://github.com/guptasu/openapi-compiler/blob/forkP
    Example to generate `extension compiler plugin` for the sample [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json):
 
     ```
-    GOOGLE_EXTENSION_SCHEMA="sample/x-google-extensions.json"
-    GOOGLE_EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated/openapi_extensions_google"
-    # NOTE the output directory name has to start with "openapi_extensions_"
+    GOOGLE_EXTENSION_SCHEMA="sample/x-google.json"
+    EXTENSION_OUT_DIR="github.com/googleapis/openapi-compiler/openapivendorext/sample/generated"
 
-    openapivendorextc $GOOGLE_EXTENSION_SCHEMA --out_dir_relative_to_gopath_src=$GOOGLE_EXTENSION_OUT_DIR
+    openapivendorextc $GOOGLE_EXTENSION_SCHEMA --out_dir_relative_to_gopath_src=$EXTENSION_OUT_DIR
+    # The generated files will be dropped inside $EXTENSION_OUT_DIR/openapi_extensions_google. The
+    # directory name openapi_extensions_google always starts with 'openapi_extensions_' and the 
+    # 'google' term is derived from schema name by extracting everything between 'x-' and first 'dot'
     ```
 
 3. Install the generated `extension compiler plugin`. But first run `protoc` on the generated proto files.
