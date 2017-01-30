@@ -7,6 +7,8 @@ Plugins are invoked by passing an option to `openapic` of the form `--<plugin>_o
 For details of the plugin interface and examples, see the [plugins](https://github.com/googleapis/openapi-compiler/tree/master/plugins) directory.
 
 
-## To Do: Plugin Parameters
+## Plugin Parameters
 
-We would like to be able to pass parameters to plugins, and to do that, will build support similar to what is provided by protoc: https://github.com/golang/protobuf#parameters
+We would like to be able to pass parameters to plugins, and to do that, will include support similar to [the plugin parameter support in protoc](https://github.com/golang/protobuf#parameters). Plugin invocations can include options in the following form:
+
+`--<plugin>_out=[<options>:]<path>`
