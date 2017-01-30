@@ -18,7 +18,7 @@ Glossary:
 **NOTE**: Samples and below steps are based on the forked branch https://github.com/guptasu/openapi-compiler/tree/forkProtoExtensions.
 
 1. Define a json schema for the extension.
-Example : [x-google-extension.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google-extensions.json) and [x-ibm-extensions](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-ibm-extensions.json)
+Example : [x-google.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-google.json) and [x-ibm.json](https://github.com/guptasu/openapi-compiler/blob/forkProtoExtensions/openapivendorext/sample/x-ibm-extensions.json)
 
 2. Invoke `extension compiler plugin generator` with a file containing list of json schemas corresponding to the  extension names that the  generated `extension compiler plugin` will handle. This step will generate `extension compiler plugin` which includes
 
