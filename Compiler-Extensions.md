@@ -1,19 +1,19 @@
-We're currently building a compiler extension generator that will take schemas for vendor extensions and generate compiler extensions that convert extensions found by openapic into compiled protocol buffers.
+We're currently building a compiler extension generator that will take schemas for vendor extensions and generate compiler extensions that convert extensions found by `gnostic` into compiled protocol buffers.
 
 Some goals:
 
 - it would be good to have one compiler extension for multiple extension types. This would allow a vendor to generate a single compiler extension for all of the extensions that it supports.
-- it might be useful to have a streaming interface between openapic and compiler extensions. This would reduce the number of invocations of compiler extensions.
+- it might be useful to have a streaming interface between `gnostic` and compiler extensions. This would reduce the number of invocations of compiler extensions.
 - As an example, we could provide a sample set of schemas that correspond to our x-google extensions and a scripted flow for generating a compiler extension for them.
 
 Glossary:
 - extension: a custom field in an OpenAPI model
-- compiler extension: a binary that is invoked by openapic and given an extension name and text data (perhaps in YAML) and returns a compiled Protocol Buffer representation of the extension.
+- compiler extension: a binary that is invoked by `gnostic` and given an extension name and text data (perhaps in YAML) and returns a compiled Protocol Buffer representation of the extension.
 - compiler extension generator: a tool that reads schemas that describe extensions and generates .proto files for the Protocol Buffer representations and source code for a compiler extension.
 
 # How to generate a compiler extension using the compiler extension generator
 
-[TODO]: Fix the links once the code is merged in the main branch of openapi-compiler.
+[TODO]: Fix the links once the code is merged into master.
 
 **NOTE**: Samples and below steps are based on the forked branch https://github.com/guptasu/openapi-compiler/tree/forkProtoExtensions.
 
@@ -47,12 +47,12 @@ Example : [x-google.json](https://github.com/guptasu/openapi-compiler/blob/forkP
     `go install`
     ```
 
-4. Invoking `openapic` with a list of `compiler extensions` (these should be installed on your machine). `openapic` will invoke compiler extensions for every vendor extension it encounters when parsing in a given OpenAPI spec. Compiler extensions are invoked in the order they are are passed into `openapic`, and the invoking will stop as soon as any `compiler extension` handles the vendor extension.
+4. Invoking `gnostic` with a list of `compiler extensions` (these should be installed on your machine). `gnostic` will invoke compiler extensions for every vendor extension it encounters when parsing in a given OpenAPI spec. Compiler extensions are invoked in the order they are are passed into `gnostic`, and the invoking will stop as soon as any `compiler extension` handles the vendor extension.
 
-  Example to invoke `openapic` for `openapi_extensions_google`:
+  Example to invoke `gnostic` for `openapi_extensions_google`:
   ```
-  openapic --text_out=openapi_out.text --extension=google $GOPATH/src/github.com/googleapis/openapi-compiler/test/shared_parameters.json
-  # Since `--extension=google` is passed, openapic will invoke the compiler extension with
+  gnostic --text_out=openapi_out.text --extension=google $GOPATH/src/github.com/googleapis/openapi-compiler/test/shared_parameters.json
+  # Since `--extension=google` is passed, gnostic will invoke the compiler extension with
   # the name 'openapi_extensions_google'
   ```
 3. TODO : Document and write samples on how to use consume the OpenAPI model that has these google.protobuf.Any types for the vendor extension.
