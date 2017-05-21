@@ -1,4 +1,4 @@
-# The gnostic Compiler Generator
+# gnostic-generator
 
 `gnostic` is largely built from generated code. 
 
